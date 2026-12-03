@@ -61,7 +61,7 @@ SMODS.Joker {
             stg.dt_mod = stg.dt_mod + dt
         end
 
-        if stg.dt_mod > 1 * G.SETTINGS.GAMESPEED then
+        if stg.dt_mod > 1 * G.SPEEDFACTOR then
             stg.dt_mod = 0
             if stg.Xmult > 1 and not card.debuff then
                 stg.Xmult = math.max(stg.Xmult - stg.dXmult, 1)
