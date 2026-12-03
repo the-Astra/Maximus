@@ -15,19 +15,29 @@ SMODS.Challenge {
     calculate = function(self, context)
         if (context.selling_card and context.card.config.center_key == 'j_mxms_zombie')
             or (context.card_added and context.card.config.center_key == 'j_mxms_zombie')
-            or (context.setting_ability and context.new == 'j_mxms_zombie') then
+            or (context.setting_ability and context.new == 'j_mxms_zombie')
+            or (context.joker_type_destroyed and context.card.config.center_key == 'j_mxms_zombie') then
             G.E_MANAGER:add_event(Event({
                 func = function()
-                    local zombies = 0
-                    for k, v in pairs(G.jokers.cards) do
-                        if v.config.center_key == 'j_mxms_zombie' then
-                            zombies = zombies + 1
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            local no_zombies = true
+                            local all_zombies = true
+                            for _, v in pairs(G.jokers.cards) do
+                                if not v.getting_sliced then
+                                    if v.config.center_key == 'j_mxms_zombie' then
+                                        no_zombies = false
+                                    else
+                                        all_zombies = false
+                                    end
+                                end
+                            end
+                            if no_zombies or all_zombies and #G.jokers.cards == G.jokers.config.card_limit then
+                                Maximus.force_game_over()
+                            end
+                            return true;
                         end
-                    end
-                    if context.selling_card then zombies = zombies - 1 end
-                    if zombies <= 0 or zombies == G.jokers.config.card_limit then
-                        Maximus.force_game_over()
-                    end
+                    }))
                     return true;
                 end
             }))

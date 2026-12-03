@@ -450,10 +450,12 @@ end
 
 function Maximus.get_zombie_card()
     local zombie_card
-    for _, v in pairs(G.jokers.cards) do
-        if v.ability.mxms_zombie_marked then
-            zombie_card = v
-            break
+    if G.jokers then
+        for _, v in pairs(G.jokers.cards) do
+            if v.ability.mxms_zombie_marked then
+                zombie_card = v
+                break
+            end
         end
     end
     return zombie_card
