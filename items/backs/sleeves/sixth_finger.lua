@@ -46,7 +46,7 @@ CardSleeves.Sleeve {
     end,
     calculate = function(self, sleeve, context)
         if G.GAME.modifiers.mxms_double_exoplanet and context.using_consumeable and context.consumeable.ability.consumeable.mxms_exoplanet then
-            SMODS.smart_level_up_hand(sleeve, context.consumeable.ability.consumeable.hand_type)
+            SMODS.upgrade_poker_hands({ hands = {context.consumeable.ability.consumeable.hand_type}, from = context.consumeable })
         end
     end,
 }
