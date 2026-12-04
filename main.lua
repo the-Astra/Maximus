@@ -353,6 +353,7 @@ assert(SMODS.load_file('src/crossmod.lua'))()
 assert(SMODS.load_file('src/overrides.lua'))()
 assert(SMODS.load_file('src/utils.lua'))()
 assert(SMODS.load_file('src/credits.lua'))()
+assert(SMODS.load_file('src/fake_copies.lua'))()
 
 
 -- OBJECTS

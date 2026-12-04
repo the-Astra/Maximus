@@ -17,17 +17,16 @@ SMODS.Joker {
         idea = { "pinkzigzagoon" }
     },
     loc_vars = function(self, info_queue, card)
-        if G.GAME.mxms_last_bought.card ~= nil then
-            local copied_key = G.GAME.mxms_last_bought.card.config.center_key
-            info_queue[#info_queue + 1] = G.P_CENTERS[copied_key]
-            return {
-                vars = { localize{set = 'Joker', type = 'name_text', key = copied_key} }
-            }
-        else
-            return {
-                vars = { localize('k_none') }
-            }
+        if card.ability.mxms_fake_copy then
+            local vars = {}
+            if card.ability.mxms_fake_copy.config.center.loc_vars then
+                vars = card.ability.mxms_fake_copy.config.center:loc_vars({}, card.ability.mxms_fake_copy).vars
+            else
+                vars = Card.generate_UIBox_ability_table({ ability = card.ability.mxms_fake_copy.ability, config = card.ability.mxms_fake_copy.config, bypass_lock = true }, true)
+            end
+            info_queue[#info_queue + 1] = { mxms_fake_copy = true, set = 'Joker', key = card.ability.mxms_fake_copy.key, vars = vars }
         end
+        return { vars = { card.ability.mxms_fake_copy and localize({ type = 'name_text', set = 'Joker', key = card.ability.mxms_fake_copy.key }) or localize('k_none') } }
     end,
     calculate = function(self, card, context)
         if G.GAME.mxms_last_bought.card and not context.no_blueprint then
@@ -44,18 +43,58 @@ SMODS.Joker {
             end
         end
 
-        if context.buying_card and context.card.config.center.blueprint_compat
-            and (context.card ~= card or context.card.config.center_key ~= "j_mxms_bootleg") then
-            G.GAME.mxms_last_bought.card = context.card
-            card:juice_up(0.3, 0.4)
-            check_for_unlock({ type = 'bootleg_copy', card = context.card.config.center_key })
+        if context.buying_card and context.card ~= card and context.card.ability.set == 'Joker' then
+            if card.ability.mxms_fake_copy then
+                Card.remove_from_deck(card.ability.mxms_fake_copy)
+            end
+
+            card.ability.mxms_fake_copy = Maximus.fake_copy({
+                fake_card = true,
+                mxms_fake_copy = card,
+                key = context.card.config.center_key,
+                ability = copy_table(context.card.ability),
+                config = {
+                    center = G.P_CENTERS[context.card.config.center_key]
+                }
+            })
+
+            return {
+                message = localize({ type = 'name_text', set = 'Joker', key = card.ability.mxms_fake_copy.key }),
+                func = function()
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.7,
+                        func = function()
+                            Card.add_to_deck(card.ability.mxms_fake_copy)
+                            card:set_cost()
+                            return true;
+                        end
+                    }))
+                end
+            }
         end
     end,
-    remove_from_deck = function(self, card, context)
-        if not next(SMODS.find_card('j_mxms_bootleg')) then
-            G.GAME.mxms_last_bought.card = nil
+    remove_from_deck = function(self, card, from_debuff)
+        if card.ability.mxms_fake_copy then
+            Card.remove_from_deck(card.ability.mxms_fake_copy)
         end
-    end
+    end,
+    calc_dollar_bonus = function(self, card)
+        if card.ability.mxms_fake_copy then
+            Card.calculate_dollar_bonus(card.ability.mxms_fake_copy)
+        end
+    end,
+    load = function(self, card, table, other)
+        if table.mxms_fake_copy then
+            local args = table.mxms_fake_copy
+            args.mxms_fake_copy = card
+            args.config.center = G.P_CENTERS[args.config.center]
+            table.ability.mxms_fake_copy = Maximus.fake_copy(args)
+        end
+    end,
+    ban_list = {
+        j_mxms_bootleg = true
+    }
 }
 
 SMODS.JimboQuip {
@@ -63,4 +102,3 @@ SMODS.JimboQuip {
     type = 'loss',
     extra = { center = 'j_mxms_bootleg' }
 }
-

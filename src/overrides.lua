@@ -74,18 +74,6 @@ end
 
 local save_r = save_run
 save_run = function(self)
-    -- Save position of Bootleg target
-    if G.GAME.mxms_last_bought and G.GAME.mxms_last_bought.card then
-        local pos = 1
-        for k, v in pairs(G.jokers.cards) do
-            if v == G.GAME.mxms_last_bought.card then
-                G.GAME.mxms_last_bought.pos = pos
-                break
-            end
-            pos = pos + 1
-        end
-    end
-
     -- Save position of Gutbuster generated card
     local gutbusters = SMODS.find_card('j_mxms_gutbuster')
     if next(gutbusters) then
@@ -106,13 +94,6 @@ local start_r = Game.start_run
 ---@diagnostic disable-next-line: duplicate-set-field
 Game.start_run = function(self, args)
     start_r(self, args)
-
-    -- Set Bootleg target card based on saved position
-    if G.GAME.mxms_last_bought and G.GAME.mxms_last_bought.pos then
-        G.GAME.mxms_last_bought.card = G.jokers.cards[G.GAME.mxms_last_bought.pos]
-        G.GAME.mxms_last_bought.pos = nil
-    end
-
     -- Set each Gutbuster target card based on saved position
     local gutbusters = SMODS.find_card('j_mxms_gutbuster')
     if next(gutbusters) then
