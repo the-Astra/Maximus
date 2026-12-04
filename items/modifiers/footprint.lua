@@ -26,7 +26,7 @@ SMODS.Enhancement {
             local chance = 0
             for k, v in pairs(context.scoring_hand) do
                 if SMODS.has_enhancement(v, 'm_mxms_footprint') and not v.debuff then
-                    if v.ability.extra.has_already_upgraded then
+                    if v.mxms_footprint_trigger then
                         return
                     else
                         chance = chance + 1
@@ -35,11 +35,11 @@ SMODS.Enhancement {
             end
 
             if SMODS.pseudorandom_probability(card, 'footprint', chance, 5) then
-                card.ability.extra.has_already_upgraded = true
+                card.mxms_footprint_trigger = true
                 SMODS.smart_level_up_hand(card, context.scoring_name, false, stg.levels)
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        card.ability.extra.has_already_upgraded = nil
+                        card.mxms_footprint_trigger = nil
                         return true;
                     end
                 }))
