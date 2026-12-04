@@ -235,6 +235,20 @@ Maximus.calculate = function(self, context)
             xblind_size = 1 / G.GAME.mxms_aries_bonus
         }
     end
+
+    if context.card_added and context.card.ability.set == 'Joker' then
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                if G.GAME.mxms_purchased_jokers[context.card.config.center.key] then
+                    G.GAME.mxms_soy_mod = G.GAME.mxms_soy_mod + 1
+                    SMODS.calculate_context({ mxms_reacquire_joker = true })
+                    return true
+                end
+                G.GAME.mxms_purchased_jokers[context.card.config.center.key] = true
+                return true
+            end
+        }))
+    end
 end
 
 -- Horoscope toggle callback

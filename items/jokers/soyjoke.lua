@@ -46,21 +46,3 @@ SMODS.Joker {
         end
     end
 }
-
-local catd = Card.add_to_deck
-Card.add_to_deck = function(self, from_debuff)
-    catd(self, from_debuff)
-    if self.ability.set == 'Joker' and not from_debuff then
-        G.E_MANAGER:add_event(Event({
-            func = function()
-                if G.GAME.mxms_purchased_jokers[self.ability.name] then
-                    G.GAME.mxms_soy_mod = G.GAME.mxms_soy_mod + 1
-                    SMODS.calculate_context({ mxms_reacquire_joker = true })
-                    return true
-                end
-                G.GAME.mxms_purchased_jokers[self.ability.name] = true
-                return true
-            end
-        }))
-    end
-end
