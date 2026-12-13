@@ -6,7 +6,7 @@ function SMODS.find_card(key, count_debuffed)
         if area.cards then
             for _, v in pairs(area.cards) do
                 if v and type(v) == 'table' and v.ability and v.ability.mxms_fake_copy and v.ability.mxms_fake_copy.key == key and (count_debuffed or not v.debuff) then
-                    table.insert(results, v)
+                    table.insert(results, v.ability.mxms_fake_copy)
                 end
             end
         end
