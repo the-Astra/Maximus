@@ -54,7 +54,6 @@ SMODS.RunSelectPage({
             end
         end
         return legendary_pool
-        
      end,
 	grid_size = {2, 4},
 	automatic_preview = true,
@@ -74,7 +73,7 @@ SMODS.RunSelectPage({
             local selected = false
             while not selected do
                 selected = pseudorandom_element(options, pseudoseed(os.time()))
-                if (selected == SMODS.RunSelect.Setup.choices[self.key] or SMODS.RunSelect.Setup.choices[self.key][selected]) and #options > 1 then selected = false end
+                if (selected == SMODS.RunSelect.Setup.choices[self.key] or SMODS.RunSelect.Setup.choices[self.key] and SMODS.RunSelect.Setup.choices[self.key][selected]) and #options > 1 then selected = false end
             end
             play_sound('whoosh1', math.random()*0.2 + 0.99, 0.35)
             self:handle_choice({config = {center = {key = selected}}})
@@ -99,6 +98,9 @@ SMODS.RunSelectPage({
             _c:set_edition('e_negative', true, true)
         end
         return _c
+    end,
+    can_continue = function(self)
+        return SMODS.RunSelect.Setup.choices[self.key]
     end,
 	start_run = function(self, choice)
 		choice = choice or 'j_mxms_hugo'

@@ -92,7 +92,7 @@ times = 1
 [patches.pattern]
 target = '''=[SMODS _ "src/utils/run_select.lua"]'''
 pattern = '''
-elseif self.params.run_select_selection_choice and self.config.center.unlocked ~= false and self.config.center.discovered ~= false then
+elseif self.params.run_select_selection_choice and self.config.center.unlocked ~= false and (self.config.center.discovered ~= false or self.bypass_discovery_center) then
 '''
 position = 'at'
 payload = '''
