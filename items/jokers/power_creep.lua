@@ -51,7 +51,7 @@ SMODS.Edition:take_ownership('polychrome', {
             return { vars = { self.config.x_mult * G.GAME.mxms_creep_mod } }
         end,
         calculate = function(self, card, context)
-            if context.post_joker or (context.main_scoring and context.cardarea == G.play) then
+            if (context.post_joker or (context.main_scoring and context.cardarea == G.play)) and card.edition.x_mult then
                 return {
                     x_mult = card.edition.x_mult * G.GAME.mxms_creep_mod
                 }
@@ -65,7 +65,7 @@ SMODS.Edition:take_ownership('holo', {
             return { vars = { self.config.mult * G.GAME.mxms_creep_mod } }
         end,
         calculate = function(self, card, context)
-            if context.pre_joker or (context.main_scoring and context.cardarea == G.play) then
+            if (context.pre_joker or (context.main_scoring and context.cardarea == G.play)) and card.edition.mult then
                 return {
                     mult = card.edition.mult * G.GAME.mxms_creep_mod
                 }
@@ -79,7 +79,7 @@ SMODS.Edition:take_ownership('foil', {
             return { vars = { self.config.chips * G.GAME.mxms_creep_mod } }
         end,
         calculate = function(self, card, context)
-            if context.pre_joker or (context.main_scoring and context.cardarea == G.play) then
+            if (context.pre_joker or (context.main_scoring and context.cardarea == G.play)) and card.edition.chips then
                 return {
                     chips = card.edition.chips * G.GAME.mxms_creep_mod
                 }
