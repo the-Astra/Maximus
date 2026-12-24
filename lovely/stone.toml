@@ -3,76 +3,31 @@ version = "1.0.0"
 dump_lua = true
 priority = 1
 
-    # Rewrite stone card scoring functionality
+    # Change stone rendering
 [[patches]]
 [patches.pattern]
-target = "card.lua"
+target = '''=[SMODS _ "src/card_draw.lua"]'''
 pattern = '''
-if self.ability.effect == 'Stone Card' or self.config.center.replace_base_card then
-    return self.ability.bonus + (self.ability.perma_bonus or 0)
-end
+if center.set == 'Default' or center.set == 'Enhanced' and not center.replace_base_card then
+    if not center.no_suit then
 '''
 position = "at"
 payload = '''
--- Modified by Maximus
-if (self.ability.effect == 'Stone Card' and not next(SMODS.find_card('j_mxms_hammer_and_chisel'))) or self.config.center.replace_base_card then
-    return self.ability.bonus + (self.ability.perma_bonus or 0)
-end
-'''
-match_indent = true
-times = 1
-
-    # Change has_no_suit check to exclude stone cards with rock candy or hammer and chisel
-[[patches]]
-[patches.pattern]
-target = '''=[SMODS _ "src/utils.lua"]'''
-pattern = '''
-if k == 'm_stone' or G.P_CENTERS[k].no_suit then is_stone = true end
-'''
-position = "before"
-payload = '''
-if k == 'm_stone' and next(SMODS.find_card('j_mxms_rock_candy')) then is_wild = true end -- Added by Maximus
+if center.set == 'Default' or center.set == 'Enhanced' and not SMODS.has_playing_card_property(self, 'replace_base_card') then
+    if not SMODS.has_playing_card_property(self, 'no_suit') then
 '''
 match_indent = true
 times = 1
 
 [[patches]]
 [patches.pattern]
-target = '''=[SMODS _ "src/utils.lua"]'''
+target = '''=[SMODS _ "src/card_draw.lua"]'''
 pattern = '''
-if k == 'm_stone' or G.P_CENTERS[k].no_suit then is_stone = true end
+if not center.no_rank then
 '''
-position = "after"
+position = "at"
 payload = '''
-if k == 'm_stone' and next(SMODS.find_card('j_mxms_hammer_and_chisel')) then is_stone = false end -- Added by Maximus
-'''
-match_indent = true
-times = 1
-
-    # Change has_any_suit check to include stone cards with rock candy
-[[patches]]
-[patches.pattern]
-target = '''=[SMODS _ "src/utils.lua"]'''
-pattern = '''
-if k == 'm_wild' or G.P_CENTERS[k].any_suit then return true end
-'''
-position = "after"
-payload = '''
-if k == 'm_stone' and next(SMODS.find_card('j_mxms_rock_candy')) then return true end -- Added by Maximus
-'''
-match_indent = true
-times = 1
-
-    # Change has_no_rank check to exclude stone cards with hammer and chisel
-[[patches]]
-[patches.pattern]
-target = '''=[SMODS _ "src/utils.lua"]'''
-pattern = '''
-if k == 'm_stone' or G.P_CENTERS[k].no_rank then return true end
-'''
-position = "before"
-payload = '''
-if k == 'm_stone' and next(SMODS.find_card('j_mxms_hammer_and_chisel')) then return false end -- Added by Maximus
+if not SMODS.has_playing_card_property(self, 'no_rank') then
 '''
 match_indent = true
 times = 1

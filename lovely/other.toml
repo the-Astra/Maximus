@@ -3,22 +3,6 @@ version = "1.0.0"
 dump_lua = true
 priority = 1
 
-# Prevent unlock check while in menu
-
-[[patches]]
-[patches.pattern]
-target = "functions/common_events.lua"
-pattern = '''
-if args.type == 'have_edition' then
-'''
-position = "at"
-payload = '''
-if args.type == 'have_edition' and G.STAGE == G.STAGES.RUN then
-'''
-match_indent = true
-times = 1
-
-
 # Fix copy_card causing crashes when trying to carry over a card stored in an ability table
 
 [[patches]]

@@ -227,3 +227,16 @@ function CardArea:emplace(card, location, stay_flipped)
         G.GAME.horoscope_alert = true
     end
 end
+
+-- Hammer and Chisel stuff
+local card_has_property_ref = SMODS.has_playing_card_property
+function SMODS.has_playing_card_property(card, key)
+    local ret = card_has_property_ref(card, key)
+    if (key == 'no_rank' or key == 'no_suit' or key == 'replace_base_card') and SMODS.has_enhancement(card, 'm_stone') and next(SMODS.find_card('j_mxms_hammer_and_chisel')) then
+        ret = not ret
+    end
+    if key == 'any_suit' and SMODS.has_enhancement(card, 'm_stone') and next(SMODS.find_card('j_mxms_rock_candy')) then
+        ret = true
+    end
+    return ret
+end
