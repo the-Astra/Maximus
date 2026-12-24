@@ -34,9 +34,10 @@ SMODS.Joker {
         local stg = card.ability.extra
         if context.setting_blind and G.GAME.round_resets.blind_tag and not context.blueprint then
             if SMODS.pseudorandom_probability(card, 'hopscotch', stg.prob, stg.odds) then
-                play_sound('generic1')
-                card:juice_up(0.3, 0.4)
-                add_tag(G.GAME.round_resets.blind_tag)
+                SMODS.create_tag({key = G.GAME.round_resets.blind_tag.key})
+                return {
+                    message = localize('k_mxms_plus_tag')
+                }
             else
                 return {
                     sound = 'tarot2',

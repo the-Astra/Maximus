@@ -49,14 +49,7 @@ SMODS.Consumable {
         end
     end,
     succeed = function(self, card)
-        G.E_MANAGER:add_event(Event({
-            func = (function()
-                add_tag(Tag('tag_mxms_scale'))
-                play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
-                play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
-                return true
-            end)
-        }))
+        SMODS.create_tag({key = 'tag_mxms_scale'})
     end,
     reset = function(self, card)
         card.ability.extra.money_spent = 0

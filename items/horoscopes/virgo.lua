@@ -31,14 +31,7 @@ SMODS.Consumable {
         end
     end,
     succeed = function(self, card)
-        G.E_MANAGER:add_event(Event({
-            func = (function()
-                add_tag(Tag('tag_mxms_maiden'))
-                play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
-                play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
-                return true
-            end)
-        }))
+        SMODS.create_tag({key = 'tag_mxms_maiden'})
     end,
     can_use = function(self, card) return false end,
     can_succeed = function(self, card) return true end

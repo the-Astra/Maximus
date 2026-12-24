@@ -2824,6 +2824,7 @@ return {
             k_mxms_plucked_ex = "Plucked!",
             k_mxms_plus_hand = "+1 Hand",
             k_mxms_plus_horoscope = "+1 Horoscope",
+            k_mxms_plus_tag = "+Tag",
             k_mxms_preserved_ex = "Preserved!",
             k_mxms_pushed_ex = "Pushed!",
             k_mxms_r_mult_ex = "A random Mult appears!",
