@@ -172,8 +172,8 @@ jd_def['j_mxms_bootleg'] = { -- Bootleg
         JokerDisplay.copy_display(card, copied_joker, copied_debuff)
     end,
     get_blueprint_joker = function(card)
-        if G.GAME.mxms_last_bought.card ~= nil then
-            return G.GAME.mxms_last_bought.card
+        if card.ability.mxms_fake_copy ~= nil then
+            return card.ability.mxms_fake_copy
         end
         return nil
     end
@@ -205,7 +205,7 @@ jd_def['j_mxms_brainwashed'] = { -- Brainwashed
     style_function = function(card, text, reminder_text, extra)
         if card.joker_display_values.suit_key then
             text.children[1].config.colour = lighten(G.C.SUITS[card.joker_display_values.suit_key], 0.35)
-        else
+        elseif text.children and text.children[1] and text.children[1].config then
             text.children[1].config.colour = G.C.WHITE
         end
     end
