@@ -18,7 +18,6 @@ SMODS.Back {
         return { vars = { self.config.money_cap, modifier } }
     end,
     apply = function(self, back)
-        --Change shop prices
         G.GAME.mxms_money_cap = self.config.money_cap
     end,
     calculate = function(self, back, context)

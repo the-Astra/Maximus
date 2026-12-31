@@ -28,6 +28,9 @@ CardSleeves.Sleeve {
         end
         return { key = key, vars = vars }
     end,
+    apply = function(self, back)
+        G.GAME.mxms_money_cap = self.config.money_cap
+    end,
     calculate = function(self, sleeve, context)
         if context.end_of_round and not context.individual and not context.repetition and self.get_current_deck_key() == 'b_mxms_dummy' and G.GAME.dollars then
             if G.GAME.dollars == G.GAME.mxms_money_cap and G.GAME.mxms_money_cap ~= self.config.limit then
@@ -43,7 +46,7 @@ CardSleeves.Sleeve {
             end
         end
 
-        if context.setting_blind and not self.get_current_deck_key() == 'b_mxms_dummy' then
+        if context.setting_blind and self.get_current_deck_key() ~= 'b_mxms_dummy' then
             local modifier = G.GAME.dollars and G.GAME.dollars > 0 and G.GAME.dollars / 100 or 0
             if modifier > 0 then
                 G.E_MANAGER:add_event(Event({
